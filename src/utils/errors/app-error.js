@@ -1,7 +1,7 @@
 class AppError extends Error{
     constructor(message , statuscode){
         super(message);
-        this.statuscode = statuscode;
+        this.statusCode = statuscode;
         this.explanation = message;
     }
 

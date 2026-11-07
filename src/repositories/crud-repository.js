@@ -1,5 +1,7 @@
 const { where } = require("sequelize");
 const { logger } = require("sequelize/lib/utils/logger");
+const AppError = require("../utils/errors/app-error");
+const { StatusCodes } = require("http-status-codes");
 
 class CrudRepository{
     constructor(model){
@@ -23,6 +25,10 @@ class CrudRepository{
                     id : data
                 }
             })
+
+            if(!response){
+                throw new AppError('Not able to find the resource that you have requested to delete :' , StatusCodes.NOT_FOUND)
+            }
         } catch (error) {
             logger.error('Something went wrong in the crud repository : destroy')
         }
@@ -32,9 +38,13 @@ class CrudRepository{
     async get(data){
         try {
             const response = await this.model.findByPk(data);
+            if(!response){
+            throw new AppError('Not able to find the resource' , StatusCodes.NOT_FOUND)
+        }
             return response
         } catch (error) {
             logger.error('Something went wrong in the crud repository : get')
+            throw error;
         }
     }
 
@@ -44,6 +54,7 @@ class CrudRepository{
             return response
         } catch (error) {
             logger.error('Something went wrong in the crud repository : get')
+            throw error;
         }
     }
 

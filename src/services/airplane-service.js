@@ -10,15 +10,51 @@ async function createAirplane(data){
         const airplane = await airplaneRepository.create(data)
         return airplane
     } catch (error) {
-        if(error.name == 'ValidationError'){
+        if(error.name == 'SequelizeValidationError'){
             const explanations = []
             error.errors.forEach((err) => {
                 explanations.push(err.message)
             })
-            throw new AppError("cannot create a new airplane object :", StatusCodes.INTERNAL_SERVER_ERROR)
+            throw new AppError(explanations, StatusCodes.BAD_REQUEST)
         }
     }
 }
+
+async function getAirplanes(){
+    try {
+        const airplanes = await airplaneRepository.getAll();
+        return airplanes;
+    } catch (error) {
+        throw new AppError('Cannot fetch data of all the airplanes :' , StatusCodes.INTERNAL_SERVER_ERROR)
+    }
+}
+
+async function getAirplane(id){
+    try {
+        const airplane = await airplaneRepository.get(id);
+        return airplane;
+    } catch (error) {
+        if(error.statusCode == StatusCodes.NOT_FOUND ){
+            throw new AppError('The airplane that you have requested is not present:' , StatusCodes.NOT_FOUND)
+        }
+        throw new AppError('Cannot fetch data of given Airplane ID :' , StatusCodes.INTERNAL_SERVER_ERROR)
+    }
+}
+async function destroyAirplane(id){
+    try {
+        const response = await airplaneRepository.destroy(id)
+        return response
+    } catch (error) {
+        if(error.statusCode == StatusCodes.NOT_FOUND){
+            throw new AppError('The airplane that you have requested is not present :' , error.statusCode)
+        }
+        throw new AppError('Cannot able to delete the airplane that you have requested :', StatusCodes.INTERNAL_SERVER_ERROR)
+    }
+}
+
 module.exports = {
-    createAirplane
+    createAirplane,
+    getAirplanes,
+    getAirplane,
+    destroyAirplane
 }
