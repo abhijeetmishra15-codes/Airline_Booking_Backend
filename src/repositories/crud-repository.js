@@ -65,8 +65,13 @@ class CrudRepository{
                     id : id
                 }
             })
+
+            if(!response){
+                throw new AppError('Not able to find the resource that you have requested :' , StatusCodes.NOT_FOUND)
+            }
         } catch (error) {
             logger.error('Something went wrong in the crud repository : update')
+            throw error
         }
     }
 }

@@ -52,9 +52,22 @@ async function destroyAirplane(id){
     }
 }
 
+async function updateAirplane(id , data) {
+    try {
+        const response = await airplaneRepository.update(id , data)
+        return response
+    } catch (error) {
+        if(error.statusCode == StatusCodes.NOT_FOUND){
+            throw new AppError('The airplane that you have requested is not present :' , error.statusCode)
+        }
+        throw new AppError('cannot able to update the airplane details that you have requested :' , StatusCodes.INTERNAL_SERVER_ERROR)
+    }
+}
+
 module.exports = {
     createAirplane,
     getAirplanes,
     getAirplane,
-    destroyAirplane
+    destroyAirplane,
+    updateAirplane
 }
