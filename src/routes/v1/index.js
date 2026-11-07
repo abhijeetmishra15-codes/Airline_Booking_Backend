@@ -1,8 +1,11 @@
 const express = require('express')
-const {infoController} = require('../../controllers/index')
+const {InfoController} = require('../../controllers/index')
 
 const router = express.Router()
 
-router.get('/info' , infoController.info)
+const airplaneRoutes = require('./airplane-routes')
+
+router.use('/airplanes'  , airplaneRoutes)
+router.get('/info' , InfoController.info)
 
 module.exports = router
