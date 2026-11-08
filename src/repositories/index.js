@@ -3,5 +3,6 @@ const CityRepository = require("./city-repository");
 
 module.exports = {
     AirplaneRepository,
-    CityRepository
+    CityRepository,
+    AirportRepository : require("./airport-repository"),
 }

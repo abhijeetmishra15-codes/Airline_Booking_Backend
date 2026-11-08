@@ -16,8 +16,7 @@ module.exports = {
       },
       code: {
         type: Sequelize.STRING,
-        allowNull : false,
-        unique : true
+        allowNull : false
       },
       address: {
         type: Sequelize.STRING,
@@ -35,6 +34,11 @@ module.exports = {
         allowNull: false,
         type: Sequelize.DATE
       }
+    });
+
+    await queryInterface.addIndex('Airports', ['code'], {
+      name: 'airports_code_unique',
+      unique: true
     });
   },
   async down(queryInterface, Sequelize) {

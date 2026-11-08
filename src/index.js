@@ -9,7 +9,7 @@ app.use(express.json())
 app.use(express.urlencoded({extended : true}))
 app.use('/api' , apiRoutes)
 
-app.listen(PORT , () => {
+app.listen(PORT , async () => {
   console.log(`Backend Server Started Successfully on PORT : ${PORT}`)
   logger.info("successfully started the server" , "root" , {})
 })
