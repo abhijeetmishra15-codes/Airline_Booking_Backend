@@ -5,4 +5,5 @@ module.exports = {
     AirplaneRepository,
     CityRepository,
     AirportRepository : require("./airport-repository"),
+    FlightRepository : require("./flight-repository"),
 }
