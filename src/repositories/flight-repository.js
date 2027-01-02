@@ -30,14 +30,16 @@ class FlightRepository extends CrudRepository{
 }
 
 async function updateRemainingSeats(flightId , seats , dec = true){
+    const flight = await Flight.findByPk(flightId)
     if(dec){
-            const response = await Flight.decrement('totalSeats' , {by : seats})
-            return response
+            const response = await flight.decrement('totalSeats' , {by : seats})
         }
         else{
-             const response = await Flight.increment('totalSeats' , {by : seats})
-            return response
+             const response = await flight.increment('totalSeats' , {by : seats})
         }
+        await flight.save()
+
+        return flight
 }
 
 module.exports = FlightRepository
