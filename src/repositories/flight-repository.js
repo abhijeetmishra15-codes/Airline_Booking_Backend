@@ -1,6 +1,7 @@
 const CrudRepository = require('./crud-repository')
 const {Flight , Airplane , Airport, Sequelize} = require('../models')
 const {Sequelize} = require('sequelize')
+const db = require('../models')
 
 class FlightRepository extends CrudRepository{
     constructor(){
@@ -30,6 +31,7 @@ class FlightRepository extends CrudRepository{
 }
 
 async function updateRemainingSeats(flightId , seats , dec = true){
+    await db.sequelize.query(`select * from Flights where Flights.id = ${flightId} for update`)
     const flight = await Flight.findByPk(flightId)
     if(dec){
             const response = await flight.decrement('totalSeats' , {by : seats})
@@ -41,5 +43,8 @@ async function updateRemainingSeats(flightId , seats , dec = true){
 
         return flight
 }
+
+
+
 
 module.exports = FlightRepository
