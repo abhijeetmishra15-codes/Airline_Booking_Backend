@@ -1,7 +1,8 @@
 const { StatusCodes } = require("http-status-codes");
 const { error } = require("winston");
 
-const {ErrorResponse} = require('../utils/common')
+const {ErrorResponse} = require('../utils/common');
+const AppError = require("../utils/errors/app-error");
 
 
 function validateCreateRequest(req , res , next){
@@ -15,6 +16,24 @@ function validateCreateRequest(req , res , next){
     next();
 }
 
+function validateUpdateSeatsRequest(req , res , next){
+    if(!req.body.flightId){
+        ErrorResponse.message = 'Something went wrong while updating flight'
+        ErrorResponse.error = new AppError('flightId is not found in correct format in request')
+        return res.status(StatusCodes.BAD_REQUEST)
+        .json(ErrorResponse)
+    }
+
+    if(!req.body.seats){
+        ErrorResponse.message = 'Something went wrong while updating flight'
+        ErrorResponse.error = new AppError('seats not found in correct format in request')
+        return res.status(StatusCodes.BAD_REQUEST)
+        .json(ErrorResponse)
+    }
+    next()
+}
+
 module.exports = {
-    validateCreateRequest
+    validateCreateRequest,
+    validateUpdateSeatsRequest
 }

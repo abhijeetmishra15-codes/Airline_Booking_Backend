@@ -29,4 +29,15 @@ class FlightRepository extends CrudRepository{
     }
 }
 
+async function updateRemainingSeats(flightId , seats , dec = true){
+    if(dec){
+            const response = await Flight.decrement('totalSeats' , {by : seats})
+            return response
+        }
+        else{
+             const response = await Flight.increment('totalSeats' , {by : seats})
+            return response
+        }
+}
+
 module.exports = FlightRepository
