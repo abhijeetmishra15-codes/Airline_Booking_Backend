@@ -77,8 +77,21 @@ async function getAllFlights(query , ){
 
 }
 
+async function getFlight(id){
+    try {
+        const flight = FlightRepository.get(id)
+        return flight
+    } catch (error) {
+        if(error.StatusCodes == StatusCodes.NOT_FOUND){
+            throw new AppError('the flight you requestes is not present' , StatusCodes.NOT_FOUND)
+        }
+        throw new AppError('Cannot fetch the data of all the flights' , StatusCodes.INTERNAL_SERVER_ERROR)
+    }
+}
+
 
 module.exports = {
     createFlight,
-    getAllFlights
+    getAllFlights,
+    getFlight
 }
